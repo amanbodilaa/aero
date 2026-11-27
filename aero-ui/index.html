@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aero Service Cost Optimization Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body class="theme-light">
+  <div id="app-container" class="app-container">
+    <!-- Header (Hidden on auth views) -->
+    <header id="app-header" class="app-header">
+      <div class="header-left">
+        <button id="sidebar-toggle-btn" class="btn btn-icon sidebar-toggle" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-logo">✈️</span>
+          <span class="brand-title">Aero Cost Optimization</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Demo Controls: Date Override -->
+        <div class="demo-date-box" title="System date simulation for alerts and lease status derivation">
+          <label for="demo-clock-input" class="demo-date-label">Simulated Date:</label>
+          <input type="date" id="demo-clock-input" class="form-input form-input-sm" />
+          <button id="demo-clock-reset-btn" class="btn btn-sm btn-ghost" title="Reset date to today">Reset</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Demo Role Switcher -->
+        <div class="demo-role-box" title="Quick switch active demo user/role">
+          <label for="demo-role-select" class="demo-role-label">Role:</label>
+          <select id="demo-role-select" class="form-select form-select-sm">
+            <option value="Admin">Admin</option>
+            <option value="Operations">Operations</option>
+            <option value="Finance">Finance</option>
+            <option value="Business Manager">Business Manager</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="header-action-item">
+          <a href="#/notifications" id="header-notif-btn" class="btn btn-icon notif-bell" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="header-notif-badge" class="notif-badge hidden">0</span>
+          </a>
+        </div>
+
+        <!-- User Profile & Reset Demo Data -->
+        <div class="user-profile-menu">
+          <div class="user-info">
+            <span id="current-user-name" class="user-name">User</span>
+            <span id="current-user-role" class="user-role-badge badge badge-info">Role</span>
+          </div>
+          <button id="reset-demo-data-btn" class="btn btn-sm btn-outline-danger" title="Restore seed data in localStorage">Reset Data</button>
+          <button id="logout-btn" class="btn btn-sm btn-ghost" title="Sign out">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Sidebar (Hidden on auth views) -->
+      <aside id="app-sidebar" class="app-sidebar">
+        <nav id="sidebar-nav" class="sidebar-nav">
+          <!-- Populated dynamically by router and permissions -->
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main id="app-main" class="app-main">
+        <div id="view-root" class="view-root" tabindex="-1">
+          <!-- View fragments injected here -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Global Containers: Modal dialogs, Toast notifications -->
+  <div id="modal-container" class="modal-container hidden" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Templates placeholder -->
+  <div id="templates-container" style="display: none;"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

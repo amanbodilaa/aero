@@ -1,0 +1,62 @@
+<!-- Shared Reusable Templates for DOM Cloning -->
+<template id="tpl-modal-confirm">
+  <div class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Action</h3>
+        <button class="modal-close-btn btn btn-icon" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-btn-cancel">Cancel</button>
+        <button class="btn btn-danger modal-btn-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-modal-form">
+  <div class="modal-backdrop">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"></h3>
+        <button class="modal-close-btn btn btn-icon" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body modal-form-body">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-btn-cancel">Cancel</button>
+        <button class="btn btn-primary modal-btn-submit">Save</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-toast">
+  <div class="toast" role="alert">
+    <div class="toast-icon"></div>
+    <div class="toast-message"></div>
+    <button class="toast-close btn btn-icon">&times;</button>
+  </div>
+</template>
+
+<template id="tpl-empty-state">
+  <div class="empty-state">
+    <div class="empty-state-icon">📋</div>
+    <h4 class="empty-state-title">No records found</h4>
+    <p class="empty-state-message">Try adjusting search criteria or filters.</p>
+  </div>
+</template>
+
+<template id="tpl-table-pagination">
+  <div class="pagination-bar">
+    <span class="pagination-info">Showing <strong class="page-range">0-0</strong> of <strong class="page-total">0</strong></span>
+    <div class="pagination-controls">
+      <button class="btn btn-sm btn-ghost page-prev" title="Previous page">&larr; Prev</button>
+      <span class="page-current-num">Page 1 of 1</span>
+      <button class="btn btn-sm btn-ghost page-next" title="Next page">Next &rarr;</button>
+    </div>
+  </div>
+</template>

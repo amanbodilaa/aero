@@ -1,0 +1,311 @@
+# Business Requirement Document
+
+## Aero Service Cost Optimization Platform
+
+**Document Date:** October 29, 2026  
+**Version:** 1.0  
+
+---
+
+## Table of Contents
+
+1. [Business Objective](#1-business-objective)
+2. [Background](#2-background)
+3. [Scope](#3-scope)
+4. [Stakeholders](#4-stakeholders)
+5. [Business Requirements](#5-business-requirements)
+6. [Functional Requirements](#6-functional-requirements)
+7. [Non-Functional Requirements](#7-non-functional-requirements)
+8. [Dependencies](#8-dependencies)
+9. [Risks](#9-risks)
+10. [Glossary](#10-glossary)
+
+---
+
+## Version History
+
+| Sl. No. | Date | Version | Reviewer | Author | Description | Status |
+|---:|---|---|---|---|---|---|
+| 1 | 3 November 2026 | 0.1 | Milouni | Team Aero | Document creation | Reviewed |
+| 2 | 4 November 2026 | 0.2 | Milouni | Team Aero | Updated the document based on the suggested changes | Updated |
+
+---
+
+# 1. Business Objective
+
+The Aero Service Cost Optimization Platform aims to achieve the following business objectives:
+
+- **Single source of truth:** Keep all contract, expense, billing, and productivity information in one trusted place.
+- **No missed renewals:** Track every lease contract and alert owners well before expiry or renewal dates.
+- **Proactive cost control:** Show spending against budget early so that action can be taken before limits are crossed.
+- **Accurate billing:** Check vendor invoices against contract terms and reduce manual validation effort.
+- **Audit readiness:** Keep a complete record of who performed an action and when, ready for any audit.
+- **Clear productivity view:** Report team productivity consistently and link productivity results to cost.
+- **Better decisions:** Provide leaders with dashboards and insights instead of requiring them to wait for month-end reports.
+
+---
+
+# 2. Background
+
+1. Aero Services functions depend on lease contracts, vendor services, and day-to-day operational spending to run their operations.
+
+2. Information about these items is maintained in different places, including spreadsheets, email threads, ERP systems, and records held by vendors.
+
+3. Because the information is scattered, stakeholders do not have a complete view of the contracts that exist, the amounts spent, and the amounts billed.
+
+4. As a result, contract renewal dates may be missed or noticed late. This reduces negotiating time and may cause the business to accept unfavorable terms.
+
+5. Invoices are manually checked against contracts. This process is slow, relies on individual knowledge, and allows billing errors or duplicate charges to go unnoticed.
+
+6. Productivity is reported differently by each team. Therefore, leaders cannot clearly understand how spending relates to the output achieved.
+
+7. Costs are often reviewed only after they are incurred, meaning cost-saving opportunities are identified too late.
+
+A centralized, automated, and alert-driven platform is therefore required.
+
+---
+
+# 3. Scope
+
+## 3.1 In Scope
+
+The following capabilities are included within the scope of the platform:
+
+- Central tracking of lease contracts, including:
+  - Key dates
+  - Contract terms
+  - Contractual obligations
+  - Renewals
+  - Returns
+  - Lease status
+
+- Tracking operational expenses against approved budgets.
+
+- Tracking vendor billing progress and validating billing information against contract terms.
+
+- Approval workflows.
+
+- Exception handling.
+
+- Notifications and alerts.
+
+- Audit reports and transaction history.
+
+- Role-based access to platform data and functionality.
+
+- Operational, financial, and management dashboards.
+
+- Standard reports.
+
+- Productivity reporting linked to operational cost.
+
+- Rule-based insights that identify:
+  - Cost-saving opportunities
+  - Potential cost leakages
+  - Billing discrepancies
+  - Operational exceptions
+
+## 3.2 Out of Scope
+
+The following capabilities are outside the scope of the platform:
+
+- Making payments.
+- General accounting.
+- Tax filing.
+- Payroll management.
+- Replacing the existing ERP system.
+
+The platform will operate alongside the existing ERP and supporting business systems. It will not replace their existing responsibilities.
+
+---
+
+# 4. Stakeholders
+
+| Stakeholder | Role | Description |
+|---|---|---|
+| System Administrator | Manages users and system access | Responsible for managing platform access, users, roles, and security. Ensures the system is configured correctly and that only authorized users can access specific features. |
+| Operations Team | Manages contracts and productivity records | Creates and updates lease contracts, monitors contract expiry dates, uploads contract documents, maintains asset and customer information, and records productivity information related to Aero Services operations. |
+| Finance Team | Manages expenses and billing records | Records operational expenses, categorizes costs, creates and maintains billing and invoice records, and updates billing statuses to ensure accurate financial tracking. |
+| Executive Leadership | Reviews business performance and progress | Monitors overall platform activity through dashboards, reviews contract, expense, invoice, utilization, and productivity summaries, and supports business decision-making. |
+| Business Managers | Reviews operational and financial performance | Reviews lease performance, asset utilization, overdue leases, billing information, and management reports. |
+
+---
+
+# 5. Business Requirements
+
+| ID | Module | Description | Priority |
+|---|---|---|---|
+| BR-01 | Centralized Platform | Provide a single platform to manage customers, assets, leases, billing records, dashboards, and system administration activities. | High |
+| BR-02 | User Management | Enable administrators to create, update, and disable user accounts and manage platform access. | High |
+| BR-03 | Authentication and Security | Ensure only authorized users can securely access the platform and perform actions based on their assigned roles. | High |
+| BR-04 | Customer Management | Enable Operations Team members to create, maintain, and search customer information in a centralized repository. | High |
+| BR-05 | Asset Management | Enable Operations Team members to maintain asset records, asset statuses, and asset availability information. | High |
+| BR-06 | Lease Management | Enable users to create, update, view, and manage lease records throughout the lease lifecycle. | High |
+| BR-07 | Document Management | Allow lease-related contracts and supporting documents to be uploaded, stored, and retrieved. | Medium |
+| BR-08 | Lease Tracking | Provide visibility into lease duration, lease status, upcoming returns, and overdue leases. | High |
+| BR-09 | Notification Management | Generate alerts and reminders for upcoming lease end dates and overdue returns. | Medium |
+| BR-10 | Billing Management | Enable Finance Team members to record lease charges, create billing records, track billing progress, and maintain billing information. | High |
+| BR-11 | Billing Accuracy | Ensure billing calculations and corrections are performed consistently and remain traceable. | High |
+| BR-12 | Asset Utilization Reporting | Provide visibility into asset usage and utilization through reporting capabilities. | Medium |
+| BR-13 | Dashboard and Reporting | Provide operational, financial, and management dashboards to support business monitoring and decision-making. | High |
+| BR-14 | Data Visibility | Provide users with access to relevant customer, asset, lease, and billing information based on their responsibilities. | Medium |
+| BR-15 | Audit and Governance | Maintain an audit history of important business transactions and administrative changes. | High |
+| BR-16 | System Monitoring | Provide visibility into system errors, downtime events, and overall platform availability. | Medium |
+
+---
+
+# 6. Functional Requirements
+
+| ID | Related Business Requirement | Functional Requirement Description |
+|---|---|---|
+| FR-01 | BR-03 | Users shall be able to securely log in to the platform using authenticated credentials. |
+| FR-02 | BR-02 | System Administrators shall be able to create user accounts and assign user roles. |
+| FR-03 | BR-02 | System Administrators shall be able to update and deactivate user accounts. |
+| FR-04 | BR-03 | The system shall restrict access to modules and features based on assigned user roles. |
+| FR-05 | BR-04 | Operations Team members shall be able to create and search customer records. |
+| FR-06 | BR-05 | Operations Team members shall be able to create, search, and update asset records. |
+| FR-07 | BR-06 | Operations Team members shall be able to create lease records by associating customers and assets. |
+| FR-08 | BR-06 | Users shall be able to view complete lease information using lease search functionality. |
+| FR-09 | BR-07 | Users shall be able to upload and retrieve contract-related documents. |
+| FR-10 | BR-06 | Authorized users shall be able to update lease information throughout the lease lifecycle. |
+| FR-11 | BR-08 | The system shall automatically calculate lease duration based on the lease start and end dates. |
+| FR-12 | BR-08 | The system shall track and display the current lease status for all active leases. |
+| FR-13 | BR-08 | The system shall identify overdue leases whose lease end date has passed. |
+| FR-14 | BR-12 | Business Managers shall be able to view asset usage and utilization reports. |
+| FR-15 | BR-10 | Finance Team members shall be able to record lease charges associated with lease records. |
+| FR-16 | BR-11 | The system shall calculate the expected billing amount based on lease duration and charge rates. |
+| FR-17 | BR-10 | Finance Team members shall be able to create billing records linked to valid leases. |
+| FR-18 | BR-10 | Finance Team members shall be able to track billing records through predefined billing statuses. |
+| FR-19 | BR-11 | Authorized Finance Team members shall be able to correct billing information while capturing audit details. |
+| FR-20 | BR-10 | Finance Team members shall be able to view pending and incomplete billing records. |
+| FR-21 | BR-13 | Operations Team members shall be able to view operational dashboards displaying lease and asset information. |
+| FR-22 | BR-13 | Finance Team members shall be able to view dashboards displaying billing status and financial information. |
+| FR-23 | BR-13 | Business Managers shall be able to view management dashboards displaying lease, asset utilization, overdue return, and billing summaries. |
+| FR-24 | BR-09 | The system shall generate notifications for upcoming and overdue lease return dates. |
+| FR-25 | BR-15 | System Administrators shall be able to review audit history for leases, billing records, assets, and user role changes. |
+| FR-26 | BR-16 | System Administrators shall be able to view system errors, downtime events, and platform availability logs. |
+
+---
+
+# 7. Non-Functional Requirements
+
+| ID | Category | Non-Functional Requirement Description |
+|---|---|---|
+| NFR-01 | Security | The system shall allow access only to authenticated users. |
+| NFR-02 | Access Control | Users shall only be able to access modules and data based on their assigned roles. |
+| NFR-03 | Performance | The system shall load dashboard pages within five seconds under normal operating conditions. |
+| NFR-04 | Availability | The platform shall be available during business hours with minimal downtime. |
+| NFR-05 | Usability | The user interface shall be simple and intuitive and shall require minimal training. |
+| NFR-06 | Reliability | User-entered data shall be saved successfully without data loss. |
+| NFR-07 | Data Accuracy | The system shall validate mandatory fields before saving records. |
+| NFR-08 | Scalability | The platform shall support the addition of new users, contracts, expenses, and invoices without significant performance degradation. |
+| NFR-09 | Maintainability | The system shall be designed in a modular manner to support future enhancements. |
+
+---
+
+# 8. Dependencies
+
+| ID | Dependency Type | Description |
+|---|---|---|
+| DEP-01 | User Dependency | System Administrators must create and maintain user accounts and roles before users can access the platform. |
+| DEP-02 | User Dependency | Operations Team members must regularly update contract and productivity information to ensure records remain accurate and current. |
+| DEP-03 | User Dependency | Finance Team members must regularly record expenses and maintain invoice information for accurate financial tracking. |
+| DEP-04 | Data Input | Contract details, expense information, invoice records, and productivity data must be available before they can be managed within the platform. |
+| DEP-05 | Data Input | Sample contract, expense, invoice, and productivity data must be prepared for testing and demonstration purposes. |
+| DEP-06 | Environment | The application requires a stable internet connection and browser access for users to interact with the platform. |
+| DEP-07 | Environment | The platform must be deployed in an available hosting environment with database connectivity configured before go-live. |
+| DEP-08 | User Adoption | Business users must participate in User Acceptance Testing and provide feedback before deployment. |
+| DEP-09 | Training Dependency | End users must receive basic training on platform functionality before production use. |
+| DEP-10 | Security Dependency | User authentication and role-based access control must be configured before access to business data is granted. |
+
+---
+
+# 9. Risks
+
+| ID | Risk Category | Description | Impact | Severity | Mitigation Strategy |
+|---|---|---|---|---|---|
+| R-01 | Data Quality | Incorrect or incomplete business data is entered into the platform. | Inaccurate reporting and decision-making. | High | Implement mandatory field validation, input restrictions, dropdown selections for critical fields, and periodic data reviews by business users. |
+| R-02 | Security | Unauthorized users gain access to business information. | Data breach and loss of confidentiality. | Critical | Implement secure authentication, role-based access control, strong password policies, and access restrictions based on user responsibilities. |
+| R-03 | User Adoption | Users do not regularly use the platform or update records. | Reduced business value. | High | Provide user training, simple user interfaces, stakeholder engagement sessions, and ongoing support. |
+| R-04 | Data Maintenance | Contract, expense, and invoice records are not regularly maintained. | Outdated and inaccurate information. | High | Assign data ownership responsibilities, implement reminder notifications, and perform periodic data audits. |
+| R-05 | Contract Management | Contract expirations are overlooked despite alerts. | Service disruption and missed renewals. | Medium | Configure automated expiry notifications, dashboard reminders, and regular contract review processes. |
+| R-06 | System Downtime | The platform becomes unavailable to users. | Interruptions to daily operations. | Medium | Use reliable hosting infrastructure, perform regular backups, monitor application health, and establish recovery signments, conduct periodic access reviews, and follow the principle of least privilege. |
+| R-08 | Schedule Risk | Development activities exceed planned timelines. | Delay in MVP delivery. | Medium | Prioritize MVP features, conduct sprint planning and tracking, monitor progress regularly, and maintain contingency time for issue resolution. |
+
+---
+
+# 10. Glossary
+
+| Term | Definition |
+|---|---|
+| Aero Services | A business function responsible for managing aircraft-related assets, lease agreements, operational services, and associated costs. |
+| Lease Contract | A formal agreement that defines the terms and conditions for leasing assets or services. |
+| Operational Expense | A cost incurred during day-to-day Aero Services operations, including leasing, maintenance, and service activities. |
+| Invoice | A billing record used to track payments for services, leased assets, or operational expenses. |
+| Productivity Report | A record of operational activities and work completed within a specific period. |
+| Dashboard | A visual interface that provides a summarized view of contracts, expenses, invoices, assets, billing, and productivity information. |
+| Role-Based Access Control (RBAC) | A security mechanism that allows users to access only the information and features permitted by their assigned role. |
+| Asset Utilization | A measure of how frequently or effectively an asset is used during a defined period. |
+| Lease Duration | The period between the lease start date and lease end date. |
+| Overdue Lease | A lease whose agreed end date has passed and for which the asset has not been returned or the lease has not been formally closed. |
+| User Acceptance Testing (UAT) | Testing performed by business users to confirm that the platform meets agreed business requirements before production deployment. |
+| Enterprise Resource Planning (ERP) | An existing business system used to manage core accounting, financial, procurement, and operational activities. |
+
+---
+
+# 11. Requirement Traceability Summary
+
+| Business Requirement | Related Functional Requirements |
+|---|---|
+| BR-01 â€“ Centralized Platform | Supported across FR-01 to FR-26 |
+| BR-02 â€“ User Management | FR-02, FR-03 |
+| BR-03 â€“ Authentication and Security | FR-01, FR-04 |
+| BR-04 â€“ Customer Management | FR-05 |
+| BR-05 â€“ Asset Management | FR-06 |
+| BR-06 â€“ Lease Management | FR-07, FR-08, FR-10 |
+| BR-07 â€“ Document Management | FR-09 |
+| BR-08 â€“ Lease Tracking | FR-11, FR-12, FR-13 |
+| BR-09 â€“ Notification Management | FR-24 |
+| BR-10 â€“ Billing Management | FR-15, FR-17, FR-18, FR-20 |
+| BR-11 â€“ Billing Accuracy | FR-16, FR-19 |
+| BR-12 â€“ Asset Utilization Reporting | FR-14 |
+| BR-13 â€“ Dashboard and Reporting | FR-21, FR-22, FR-23 |
+| BR-14 â€“ Data Visibility | Supported by role-based access across applicable functional requirements |
+| BR-15 â€“ Audit and Governance | FR-25 |
+| BR-16 â€“ System Monitoring | FR-26 |
+
+---
+
+# 12. Assumptions and Observations
+
+The following areas appear in the business objectives, scope, dependencies, risks, or glossary but do not currently have detailed functional requirements:
+
+1. Operational expense creation and maintenance.
+2. Budget creation and budget-versus-actual tracking.
+3. Vendor invoice uploading and management.
+4. Invoice validation against contract terms.
+5. Duplicate billing or duplicate invoice detection.
+6. Productivity data recording.
+7. Productivity-to-cost reporting.
+8. Cost-saving and cost-leakage insights.
+9. Customer update and deactivation.
+10. Forgot-password and password-reset functionality.
+11. Notification delivery channels, such as email, SMS, or in-application notifications.
+12. Approval and exception-handling workflows.
+
+These capabilities should be clarified and added as formal business and functional requirements if they are expected to be delivered as part of the MVP.
+
+---
+
+# 13. Approval
+
+| Role | Name | Status | Date |
+|---|---|---|---|
+| Document Author | Team Aero | Prepared | |
+| Reviewer | Milouni | Reviewed | |
+| Business Owner | To be confirmed | Pending | |
+| Project Sponsor | To be confirmed | Pending | |
+
+---
+
+**End of Document**

@@ -1,0 +1,76 @@
+/* tokens.css - Design System Tokens */
+:root {
+  /* Colors */
+  --color-primary: #0B3C5D;
+  --color-primary-hover: #082C45;
+  --color-accent: #1B8A9B;
+  --color-accent-hover: #146D7B;
+
+  --color-bg: #F4F6F8;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F8FAFC;
+  --color-border: #D5DCE3;
+  --color-border-subtle: #E6ECF1;
+
+  --color-text: #1B2733;
+  --color-text-muted: #5B6B7A;
+  --color-text-light: #8A99A8;
+
+  --color-success: #1E7B4B;
+  --color-success-bg: #EAF6EF;
+  --color-warning: #B26A00;
+  --color-warning-bg: #FFF5E5;
+  --color-danger: #B3261E;
+  --color-danger-bg: #FDF0EE;
+  --color-info: #1F5FA8;
+  --color-info-bg: #EDF4FB;
+
+  /* Status Colors */
+  --status-draft: #6B7280;
+  --status-draft-bg: #F3F4F6;
+  --status-active: #1E7B4B;
+  --status-active-bg: #EAF6EF;
+  --status-due: #B26A00;
+  --status-due-bg: #FFF5E5;
+  --status-overdue: #B3261E;
+  --status-overdue-bg: #FDF0EE;
+  --status-closed: #475569;
+  --status-closed-bg: #F1F5F9;
+  --status-leased: #1F5FA8;
+  --status-leased-bg: #EDF4FB;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --line-height-base: 1.5;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Layout Dimensions */
+  --header-height: 56px;
+  --sidebar-width: 240px;
+  --content-max-width: 1280px;
+}

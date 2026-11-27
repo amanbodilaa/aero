@@ -1,0 +1,25 @@
+/* print.css - Print & PDF Export Styles */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .app-header,
+  .app-sidebar,
+  .filter-bar,
+  .pagination-bar,
+  .page-header-actions,
+  .btn,
+  .modal-container,
+  .toast-container {
+    display: none !important;
+  }
+  .app-main {
+    padding: 0 !important;
+  }
+  .card {
+    border: 1px solid #CCC !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

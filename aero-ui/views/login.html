@@ -1,0 +1,38 @@
+<div class="auth-card">
+  <div class="auth-brand">
+    <div class="auth-logo">✈️</div>
+    <h2 class="auth-title">Aero Cost Optimization</h2>
+    <p class="text-muted">Sign in to your platform account</p>
+  </div>
+
+  <form id="login-form">
+    <div class="form-group">
+      <label class="form-label required" for="login-email">Email Address</label>
+      <input type="email" id="login-email" name="email" class="form-input" placeholder="name@aero.local" required />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label required" for="login-password">Password</label>
+      <div style="position: relative;">
+        <input type="password" id="login-password" name="password" class="form-input" placeholder="Enter password" required />
+        <button type="button" id="toggle-password-btn" class="btn btn-sm btn-ghost" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%);">Show</button>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+      <a href="#/forgot-password" style="font-size: 13px;">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+  </form>
+
+  <div class="demo-accounts-panel">
+    <strong>Demo Quick Logins (Click to autofill):</strong>
+    <div class="demo-chips">
+      <button class="btn btn-sm btn-outline demo-chip" data-email="admin@aero.local" data-pass="AeroDemo@2026!">Admin</button>
+      <button class="btn btn-sm btn-outline demo-chip" data-email="ops@aero.local" data-pass="AeroDemo@2026!">Operations</button>
+      <button class="btn btn-sm btn-outline demo-chip" data-email="finance@aero.local" data-pass="AeroDemo@2026!">Finance</button>
+      <button class="btn btn-sm btn-outline demo-chip" data-email="manager@aero.local" data-pass="AeroDemo@2026!">Manager</button>
+    </div>
+  </div>
+</div>
