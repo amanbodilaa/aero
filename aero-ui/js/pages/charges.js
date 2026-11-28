@@ -3,7 +3,7 @@ import { Store } from '../core/store.js';
 import { canEdit } from '../core/permissions.js';
 import { createPageHeader } from '../ui/layout.js';
 import { createDataTable } from '../ui/table.js';
-import { formatDateDisplay, formatCurrency } from '../core/clock.js';
+import { formatDateDisplay, formatCurrency, getTodayDateString } from '../core/clock.js';
 import { Modal } from '../ui/modal.js';
 import { Toast } from '../ui/toast.js';
 import { Validator } from '../ui/validator.js';
@@ -66,6 +66,27 @@ export function init(root, { user }) {
       key: 'actions',
       label: 'Actions',
       render: (_, row) => {
+        const lease = Store.get('leases', row.leaseId);
+        const isClosed = lease && lease.status === CONFIG.LEASE_STATUS.CLOSED;
+        const billings = Store.list('billing').filter(b => b.leaseId === row.leaseId && b.status !== CONFIG.BILLING_STATUS.CANCELLED);
+        const hasBilling = billings.length > 0;
+
+        if (isClosed) {
+          const span = document.createElement('span');
+          span.className = 'badge badge-muted';
+          span.textContent = 'Locked (Closed)';
+          span.title = 'Charges cannot be modified on a closed lease';
+          return span;
+        }
+
+        if (hasBilling) {
+          const span = document.createElement('span');
+          span.className = 'badge badge-muted';
+          span.textContent = 'Locked (Billed)';
+          span.title = `Charge rate is locked because ${billings.length} billing record(s) exist for this lease`;
+          return span;
+        }
+
         const editBtn = document.createElement('button');
         editBtn.className = 'btn btn-sm btn-outline';
         editBtn.textContent = 'Edit Rate';
@@ -89,6 +110,20 @@ export function init(root, { user }) {
 
   function openChargeModal(existing = null) {
     const isEdit = !!existing;
+
+    if (isEdit) {
+      const targetLease = Store.get('leases', existing.leaseId);
+      if (targetLease && targetLease.status === CONFIG.LEASE_STATUS.CLOSED) {
+        Toast.warning('Charges cannot be modified on a closed lease.');
+        return;
+      }
+      const billings = Store.list('billing').filter(b => b.leaseId === existing.leaseId && b.status !== CONFIG.BILLING_STATUS.CANCELLED);
+      if (billings.length > 0) {
+        Toast.warning('Charge rates cannot be modified once billing records exist for this lease.');
+        return;
+      }
+    }
+
     const leases = Store.list('leases').filter(l => l.status !== CONFIG.LEASE_STATUS.CLOSED);
 
     const formNode = document.createElement('div');
@@ -136,9 +171,22 @@ export function init(root, { user }) {
       const lid = isEdit ? existing.leaseId : (leaseSel ? leaseSel.value : null);
       const targetLease = Store.get('leases', lid);
       if (targetLease) {
-        effInput.min = targetLease.startDate;
+        const billings = Store.list('billing').filter(b => b.leaseId === lid && b.status !== CONFIG.BILLING_STATUS.CANCELLED);
+        let minAllowedDate = targetLease.startDate;
+        billings.forEach(b => {
+          if (b.periodEnd && b.periodEnd > minAllowedDate) {
+            minAllowedDate = b.periodEnd;
+          }
+        });
+        effInput.min = minAllowedDate;
         effInput.max = targetLease.endDate;
-        if (effHint) effHint.textContent = `Allowed window: ${formatDateDisplay(targetLease.startDate)} to ${formatDateDisplay(targetLease.endDate)}`;
+        if (effHint) {
+          if (billings.length > 0) {
+            effHint.textContent = `Allowed window (after latest billing): ${formatDateDisplay(minAllowedDate)} to ${formatDateDisplay(targetLease.endDate)}`;
+          } else {
+            effHint.textContent = `Allowed window: ${formatDateDisplay(targetLease.startDate)} to ${formatDateDisplay(targetLease.endDate)}`;
+          }
+        }
       }
     }
     if (leaseSel) leaseSel.addEventListener('change', updateEffBounds);
@@ -169,6 +217,12 @@ export function init(root, { user }) {
                 const targetLease = Store.get('leases', leaseId);
                 if (targetLease && val < targetLease.startDate) {
                   return `Effective date cannot be earlier than lease start date (${targetLease.startDate}).`;
+                }
+                const billings = Store.list('billing').filter(b => b.leaseId === leaseId && b.status !== CONFIG.BILLING_STATUS.CANCELLED);
+                for (const b of billings) {
+                  if (b.periodEnd && val <= b.periodEnd) {
+                    return `Effective date cannot be on or before already billed periods (latest billed up to ${formatDateDisplay(b.periodEnd)}).`;
+                  }
                 }
                 return true;
               }

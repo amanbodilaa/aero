@@ -1,0 +1,10 @@
+To: amit.band@aero.demo
+Subject: Password Reset Request
+Date: 2026-11-28T14:04:09.558333100
+
+Hello,
+
+You requested a password reset. Use the following token to reset your password:
+c88d4083b70aead5ed4f0871fd55fea1da78f67731087aabaa9ff3e2f1255a78
+
+This token will expire in 30 minutes.

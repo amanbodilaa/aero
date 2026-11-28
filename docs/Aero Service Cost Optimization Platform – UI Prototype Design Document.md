@@ -206,7 +206,7 @@ Typography: system UI font stack; base 14 px, headings 20 and 16 px, line height
 
 **Notifications (US-20)** · bell with unread count and a full page. Each notification shows lease, type, event date and message, with read or unread state and a Mark as read action (plus mark all). Generated on app load and when the demo date changes: alerts at 30, 15 and 7 days before the end date, and daily when overdue. One alert per lease, type and day (dedupe key). Alerts stop when the lease closes.
 
-**Lease charges (US-22, US-23)** · Finance edits. Select a lease to see its charges and an expected-amount panel. Charge form: lease, charge type, rate, currency, frequency, effective date, all required. Rate above 0 with at most 2 decimals; lease must not be closed; effective date not before the lease start. Expected amount is read-only, shown to 2 decimals, recalculates when rate or duration changes, and shows a clear message when a rate or date is missing.
+**Lease charges (US-22, US-23)** · Finance edits. Select a lease to see its charges and an expected-amount panel. Charge form: lease, charge type, rate, currency, frequency, effective date, all required. Rate above 0 with at most 2 decimals; lease must not be closed; effective date not before the lease start and not on/before already billed periods. Existing charges are locked (read-only) once any billing record exists for the lease. Expected amount is read-only, shown to 2 decimals, recalculates when rate or duration changes, and shows a clear message when a rate or date is missing.
 
 **Billing records (US-24, US-25, US-26)** · Finance edits. List with filters by lease, customer, status and period. Create form: lease (eligible statuses only), period start and end within the lease dates, amount above 0, billing date. The expected amount and variance are shown live. Duplicate or overlapping periods are blocked. New records are Draft. Status controls show only valid forward moves; Cancel asks for a reason. Closed and Cancelled records are read-only. A Correct action opens a form with the current values, mandatory reason, same validations, and a side-by-side old versus new display with the recalculated variance. Every correction is stored and audited.
 
@@ -233,7 +233,8 @@ Typography: system UI font stack; base 14 px, headings 20 and 16 px, line height
 - Closing a lease sets its asset to Available.
 - No two non-closed leases of one asset may overlap in dates.
 - Customer and asset on a lease are locked once any billing exists.
-- Charges cannot be added to closed leases.
+- Charges cannot be added to or modified on closed leases.
+- Existing charge rates are locked and cannot be edited once any billing record exists for the lease; new charges must have an effective date after the latest billed period.
 - Billing periods must sit inside the lease period and must not overlap another active billing record on the same lease.
 - Every create, update, status change, login, download and access-denied event creates an audit entry.
 - Lease status is derived from dates and events each time data loads or the demo date changes, simulating the daily job; each change writes status history.

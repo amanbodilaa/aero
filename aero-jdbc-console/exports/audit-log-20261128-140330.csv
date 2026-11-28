@@ -1,0 +1,39 @@
+ID,Timestamp,User ID,User Name,Role,Action,Entity Type,Entity ID,Entity Code,Reason
+40,2026-11-28 14:02:22,2,Anita Sharma,Admin,Update,User,9,,User details updated
+39,2026-11-28 14:01:48,2,Anita Sharma,Admin,Create,User,9,,New user created
+38,2026-11-28 14:00:42,2,Anita Sharma,Admin,Login,Session,2,,Successful login
+35,2026-11-28 13:59:32,,System,Unknown,Run Daily Jobs,System,,,Daily status refresh and alert generation jobs executed
+34,2026-11-28 13:58:44,,System,Unknown,Run Daily Jobs,System,,,Daily status refresh and alert generation jobs executed
+20,2026-11-28 12:55:23,4,Priya Nair,Operations,Login,Session,,,
+7,2026-11-27 13:55:23,2,Anita Sharma,Admin,Password Reset,User,,,Reset link used
+29,2026-11-26 13:55:23,6,Neha Kapoor,Finance,Create,Billing,5,BIL-0005,
+28,2026-11-26 13:55:23,6,Neha Kapoor,Finance,Correction,Billing,11,BIL-0011,Daily rate applied to 19 days instead of 20
+33,2026-11-25 13:55:23,7,Arjun Patel,Business Manager,Login,Session,,,
+18,2026-11-23 13:55:23,4,Priya Nair,Operations,Login,Session,,,
+19,2026-11-23 13:55:23,4,Priya Nair,Operations,Logout,Session,,,
+30,2026-11-22 13:55:23,6,Neha Kapoor,Finance,Login,Session,,,
+32,2026-11-21 13:55:23,8,Sunita Desai,Business Manager,Login,Session,,,
+6,2026-11-20 13:55:23,2,Anita Sharma,Admin,Login,Session,,,
+17,2026-11-18 13:55:23,4,Priya Nair,Operations,Access Denied,Session,,,Role not permitted
+31,2026-11-08 13:55:23,8,Sunita Desai,Business Manager,Download,Document,1,DOC-0001,
+26,2026-10-31 13:55:23,6,Neha Kapoor,Finance,Status Change,Billing,2,BIL-0002,
+24,2026-10-29 13:55:23,3,Vikram Rao,Operations,Upload,Document,7,DOC-0007,Amended contract uploaded
+5,2026-10-19 13:55:23,2,Anita Sharma,Admin,Deactivate,User,,,User left the organisation
+15,2026-10-14 13:55:23,4,Priya Nair,Operations,Update,Lease,1,LSE-0001,Customer extended the term
+25,2026-10-01 13:55:23,6,Neha Kapoor,Finance,Create,Billing,1,BIL-0001,
+16,2026-09-29 13:55:23,4,Priya Nair,Operations,Upload,Document,1,DOC-0001,
+4,2026-09-29 13:55:23,2,Anita Sharma,Admin,Role Change,User,,,Moved to the finance team
+14,2026-09-25 13:55:23,4,Priya Nair,Operations,Create,Lease,2,LSE-0002,
+27,2026-08-31 13:55:23,6,Neha Kapoor,Finance,Status Change,Billing,13,BIL-0013,Duplicate invoice raised in error
+13,2026-08-30 13:55:23,4,Priya Nair,Operations,Status Change,Lease,1,LSE-0001,
+21,2026-08-30 13:55:23,3,Vikram Rao,Operations,Deactivate,Customer,8,CUS-0008,"Contract ended, no further business"
+12,2026-08-25 13:55:23,4,Priya Nair,Operations,Create,Lease,1,LSE-0001,
+23,2026-08-22 13:55:23,3,Vikram Rao,Operations,Status Change,Lease,11,LSE-0011,Asset returned and lease closed
+22,2026-08-22 13:55:23,3,Vikram Rao,Operations,Update,Asset,8,AST-0008,Returned with major damage
+10,2026-07-31 13:55:23,4,Priya Nair,Operations,Create,Asset,1,AST-0001,
+11,2026-07-31 13:55:23,4,Priya Nair,Operations,Create,Asset,2,AST-0002,
+9,2026-07-26 13:55:23,4,Priya Nair,Operations,Create,Customer,2,CUS-0002,
+8,2026-07-26 13:55:23,4,Priya Nair,Operations,Create,Customer,1,CUS-0001,
+3,2026-07-22 13:55:23,2,Anita Sharma,Admin,Create,User,,,
+2,2026-07-21 13:55:23,2,Anita Sharma,Admin,Create,User,,,
+1,2026-07-21 13:55:23,2,Anita Sharma,Admin,Create,User,,,
