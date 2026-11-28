@@ -9,7 +9,7 @@ import { ROUTES } from './core/permissions.js';
 import { LeaseService } from './services/lease-service.js';
 import { NotificationService } from './services/notification-service.js';
 import { MonitorService } from './services/monitor.js';
-import { getTodayDateString, setDemoDateOverride } from './core/clock.js';
+import { getTodayDateString } from './core/clock.js';
 import { Toast } from './ui/toast.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 2. Initialize error monitoring
   MonitorService.init();
 
-  // 3. Derive lease statuses and generate notifications for simulated date
+  // 3. Derive lease statuses and generate notifications for current date
   LeaseService.refreshAllStatuses();
   NotificationService.generateAlerts();
 
@@ -29,20 +29,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 5. Build dynamic sidebar navigation
   renderSidebar();
 
-  // 6. Listen for auth & date changes to re-render navigation
+  // 6. Listen for auth changes to re-render navigation
   window.addEventListener('aero:route-changed', () => {
     updateHeaderUserDisplay();
     renderSidebar();
     updateNotificationBadge();
-  });
-
-  window.addEventListener('aero:date-changed', () => {
-    LeaseService.refreshAllStatuses();
-    NotificationService.generateAlerts();
-    updateNotificationBadge();
-    // Trigger route refresh to update views
-    router.handleNavigation();
-    Toast.info('Simulated system date updated. Statuses and alerts refreshed.');
   });
 
   // 7. Start router
@@ -50,39 +41,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function setupHeaderControls() {
-  const clockInput = document.getElementById('demo-clock-input');
-  const clockResetBtn = document.getElementById('demo-clock-reset-btn');
-  const roleSelect = document.getElementById('demo-role-select');
   const logoutBtn = document.getElementById('logout-btn');
   const resetDataBtn = document.getElementById('reset-demo-data-btn');
   const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
   const sidebar = document.getElementById('app-sidebar');
-
-  // Clock input setup
-  if (clockInput) {
-    clockInput.value = getTodayDateString();
-    clockInput.addEventListener('change', (e) => {
-      setDemoDateOverride(e.target.value);
-    });
-  }
-
-  if (clockResetBtn) {
-    clockResetBtn.addEventListener('click', () => {
-      setDemoDateOverride(null);
-      if (clockInput) clockInput.value = getTodayDateString();
-    });
-  }
-
-  // Demo Role Switcher
-  if (roleSelect) {
-    roleSelect.addEventListener('change', (e) => {
-      const newRole = e.target.value;
-      if (Auth.switchRole(newRole)) {
-        Toast.success(`Switched active role to ${newRole}`);
-        router.handleNavigation();
-      }
-    });
-  }
 
   // Logout
   if (logoutBtn) {
@@ -117,12 +79,10 @@ function updateHeaderUserDisplay() {
   const user = Auth.getCurrentUser();
   const nameEl = document.getElementById('current-user-name');
   const roleEl = document.getElementById('current-user-role');
-  const roleSelect = document.getElementById('demo-role-select');
 
   if (user) {
     if (nameEl) nameEl.textContent = user.name;
     if (roleEl) roleEl.textContent = user.role;
-    if (roleSelect) roleSelect.value = user.role;
   }
 }
 

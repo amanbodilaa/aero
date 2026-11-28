@@ -102,11 +102,12 @@ export function init(root, { user }) {
     formNode.innerHTML = `
       <div class="form-group">
         <label class="form-label required">Full Name</label>
-        <input type="text" name="name" class="form-input" value="${existing ? existing.name : ''}" required />
+        <input type="text" name="name" class="form-input" value="${existing ? existing.name : ''}" placeholder="e.g. Sarah Flight" required />
+        <small class="text-muted">Personal name (letters, spaces, hyphens, and apostrophes; numbers are not allowed)</small>
       </div>
       <div class="form-group">
         <label class="form-label required">Email</label>
-        <input type="email" name="email" class="form-input" value="${existing ? existing.email : ''}" required />
+        <input type="email" name="email" class="form-input" value="${existing ? existing.email : ''}" placeholder="user@aero.local" required />
       </div>
       <div class="form-group">
         <label class="form-label required">Role</label>
@@ -126,10 +127,14 @@ export function init(root, { user }) {
         const role = formNode.querySelector('[name="role"]').value;
 
         const valResult = Validator.validate({ name, email }, {
-          name: [{ required: true, message: 'Name is required' }, { maxLength: 100 }],
+          name: [
+            { required: true, message: 'Full name is required.' },
+            { personName: true, message: 'User name must only contain letters, spaces, hyphens, and apostrophes (numbers are not allowed).' },
+            { maxLength: 100 }
+          ],
           email: [
-            { required: true, message: 'Email is required' },
-            { email: true },
+            { required: true, message: 'Email is required.' },
+            { email: true, message: 'Please enter a valid email address.' },
             {
               custom: (val) => {
                 const users = Store.list('users');

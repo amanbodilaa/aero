@@ -241,7 +241,11 @@ export function init(root, { user }) {
         const status = hasActiveLease ? existing.status : formNode.querySelector('[name="status"]').value;
 
         const valRules = {
-          name: [{ required: true, message: 'Asset name is required' }, { maxLength: 100 }],
+          name: [
+            { required: true, message: 'Asset name is required.' },
+            { organizationName: true, message: 'Asset name must contain alphabetic characters and cannot be purely numeric.' },
+            { maxLength: 100 }
+          ],
           serialNumber: [
             { required: true, message: 'Serial number is required' },
             {

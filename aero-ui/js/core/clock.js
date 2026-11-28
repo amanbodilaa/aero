@@ -1,29 +1,24 @@
 /**
- * clock.js - Date management with simulation support
+ * clock.js - Date formatting and system clock utilities
  * User Stories: US-11, US-18, US-20
  */
-const CLOCK_STORAGE_KEY = 'aero.v1.demo_date_override';
+
+// Clear any previous override
+try {
+  localStorage.removeItem('aero.v1.demo_date_override');
+} catch (e) {}
 
 export function getTodayDateString() {
-  const override = localStorage.getItem(CLOCK_STORAGE_KEY);
-  if (override) {
-    return override;
-  }
   const now = new Date();
-  return now.toISOString().split('T')[0];
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function getTodayDate() {
-  return new Date(getTodayDateString() + 'T00:00:00');
-}
-
-export function setDemoDateOverride(dateString) {
-  if (dateString) {
-    localStorage.setItem(CLOCK_STORAGE_KEY, dateString);
-  } else {
-    localStorage.removeItem(CLOCK_STORAGE_KEY);
-  }
-  window.dispatchEvent(new CustomEvent('aero:date-changed', { detail: { date: getTodayDateString() } }));
+  const str = getTodayDateString();
+  return new Date(str + 'T00:00:00');
 }
 
 export function formatDateDisplay(isoDateString) {

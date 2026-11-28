@@ -21,6 +21,36 @@ export const Validator = {
           continue;
         }
 
+        // Organization Name (cannot be purely numeric, must have alphabetic characters)
+        if (rule.organizationName) {
+          const str = String(val).trim();
+          if (!/[a-zA-Z]/.test(str)) {
+            errors[field] = rule.message || 'Organization name must contain alphabetic characters and cannot be purely numeric.';
+            break;
+          }
+          if (/^[\d\s\-_.,#&/\\()]+$/.test(str) && !/[a-zA-Z]/.test(str)) {
+            errors[field] = rule.message || 'Organization name cannot consist solely of numbers or symbols.';
+            break;
+          }
+        }
+
+        // Person Name (human name: NO numerical digits allowed, letters/spaces/hyphen/period/apostrophe only)
+        if (rule.personName) {
+          const str = String(val).trim();
+          if (/\d/.test(str)) {
+            errors[field] = rule.message || 'Person name cannot contain numerical digits.';
+            break;
+          }
+          if (!/^[a-zA-Z\s.'\-]+$/.test(str)) {
+            errors[field] = rule.message || 'Person name must only contain letters, spaces, hyphens, and apostrophes.';
+            break;
+          }
+          if (!/[a-zA-Z].*[a-zA-Z]/.test(str)) {
+            errors[field] = rule.message || 'Person name must contain at least 2 letters.';
+            break;
+          }
+        }
+
         // Email format
         if (rule.email) {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
