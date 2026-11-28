@@ -5,6 +5,7 @@
 import { ROUTES, canAccessRoute, getDefaultLandingPath } from './permissions.js';
 import { Auth } from './auth.js';
 import { logAudit } from './audit.js';
+import { LeaseService } from '../services/lease-service.js';
 
 class Router {
   constructor() {
@@ -72,6 +73,15 @@ class Router {
     if (route.path === '/login' && user) {
       this.navigate(getDefaultLandingPath(user.role));
       return;
+    }
+
+    // Sync lease statuses so all views (Operations, Finance, Management) see updated states
+    if (user) {
+      try {
+        LeaseService.refreshAllStatuses();
+      } catch (e) {
+        console.warn('Status sync error:', e);
+      }
     }
 
     await this.renderRoute(route, params, user);

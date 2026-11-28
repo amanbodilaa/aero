@@ -1,6 +1,7 @@
 import { CONFIG } from '../core/config.js';
 import { Store } from '../core/store.js';
 import { LeaseService } from '../services/lease-service.js';
+import { NotificationService } from '../services/notification-service.js';
 import { Validator } from '../ui/validator.js';
 import { displayFormErrors, clearFormErrors } from '../ui/form.js';
 import { Toast } from '../ui/toast.js';
@@ -129,12 +130,22 @@ export function init(root, { params, user, router }) {
     }
 
     if (isEdit) {
-      Store.update('leases', existingLease.id, {
+      const derivedStatus = LeaseService.deriveStatus({
+        ...existingLease,
         startDate,
         endDate
+      });
+
+      Store.update('leases', existingLease.id, {
+        startDate,
+        endDate,
+        status: derivedStatus
       }, reason);
 
-      Toast.success(`Lease ${existingLease.id} amended.`);
+      LeaseService.refreshAllStatuses();
+      NotificationService.generateAlerts();
+
+      Toast.success(`Lease ${existingLease.id} amended and status synchronized.`);
       router.navigate(`/lease-detail?id=${existingLease.id}`);
     } else {
       const newLease = Store.create('leases', {

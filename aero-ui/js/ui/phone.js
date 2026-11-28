@@ -54,11 +54,33 @@ export function parseStoredPhone(fullPhoneStr) {
 
 export function validatePhoneNumber(iso, nationalNumber) {
   const country = COUNTRIES.find(c => c.iso === iso) || COUNTRIES[0];
-  const digitsOnly = String(nationalNumber || '').trim().replace(/[\s\-()]/g, '');
+  const raw = String(nationalNumber || '').trim();
 
-  if (!digitsOnly) {
+  if (!raw) {
     return { isValid: false, message: 'Phone number is required.' };
   }
+
+  // Reject leading hyphens, leading symbols, or leading non-digits
+  if (/^[-()\s]/.test(raw) || !/^\d/.test(raw)) {
+    return { isValid: false, message: 'Phone number must begin with a numeric digit and cannot start with hyphens or symbols.' };
+  }
+
+  // Reject consecutive hyphens
+  if (/--/.test(raw)) {
+    return { isValid: false, message: 'Phone number cannot contain consecutive hyphens.' };
+  }
+
+  // Reject trailing hyphens
+  if (/-$/.test(raw)) {
+    return { isValid: false, message: 'Phone number cannot end with a hyphen.' };
+  }
+
+  // Reject any character that is not a digit, space, or hyphen
+  if (!/^[\d\s\-()]+$/.test(raw)) {
+    return { isValid: false, message: 'Phone number contains invalid characters. Only digits, spaces, and hyphens are allowed.' };
+  }
+
+  const digitsOnly = raw.replace(/[\s\-()]/g, '');
 
   if (!/^\d+$/.test(digitsOnly)) {
     return { isValid: false, message: 'Phone number must contain only numeric digits.' };

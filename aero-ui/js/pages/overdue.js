@@ -1,5 +1,6 @@
 import { CONFIG } from '../core/config.js';
 import { Store } from '../core/store.js';
+import { LeaseService } from '../services/lease-service.js';
 import { createPageHeader } from '../ui/layout.js';
 import { createFilterBar } from '../ui/filters.js';
 import { createDataTable } from '../ui/table.js';
@@ -75,10 +76,16 @@ export function init(root, { router }) {
   ];
 
   function getOverdueList() {
-    const leases = Store.list('leases').filter(l => l.status === CONFIG.LEASE_STATUS.OVERDUE);
+    LeaseService.refreshAllStatuses();
+    const today = getTodayDate();
+    const leases = Store.list('leases').filter(l => {
+      if (l.status === CONFIG.LEASE_STATUS.CLOSED) return false;
+      const endDate = new Date(l.endDate + 'T00:00:00');
+      // Only include if status is Overdue AND contract end date has genuinely passed
+      return l.status === CONFIG.LEASE_STATUS.OVERDUE && endDate < today;
+    });
     const customers = Store.list('customers');
     const assets = Store.list('assets');
-    const today = getTodayDate();
 
     return leases.map(l => {
       const c = customers.find(item => item.id === l.customerId);

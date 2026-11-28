@@ -1,0 +1,10 @@
+To: rohan.mehta@aero.demo
+Subject: Password Reset Request
+Date: 2026-11-28T14:58:41.334152900
+
+Hello,
+
+You requested a password reset. Use the following token to reset your password:
+f0e402ead62c1eab517bc4ae938022549815f69d414d2d30b43ca98bab654297
+
+This token will expire in 30 minutes.

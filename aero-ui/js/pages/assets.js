@@ -103,7 +103,12 @@ export function init(root, { user }) {
         div.style.gap = '6px';
 
         const leases = Store.list('leases');
-        const activeLease = leases.find(l => l.assetId === row.id && l.status !== CONFIG.LEASE_STATUS.CLOSED);
+        const activeLease = leases.find(l => l.assetId === row.id && (
+          l.status === CONFIG.LEASE_STATUS.ACTIVE ||
+          l.status === CONFIG.LEASE_STATUS.DUE_FOR_RETURN ||
+          l.status === CONFIG.LEASE_STATUS.OVERDUE
+        ));
+        const hasAnyLease = leases.some(l => l.assetId === row.id);
 
         const editBtn = document.createElement('button');
         editBtn.className = 'btn btn-sm btn-outline';
@@ -122,6 +127,9 @@ export function init(root, { user }) {
         if (activeLease) {
           deleteBtn.disabled = true;
           deleteBtn.title = `Asset is attached to active lease ${activeLease.id} and cannot be deleted.`;
+        } else if (hasAnyLease) {
+          deleteBtn.disabled = true;
+          deleteBtn.title = 'Asset cannot be deleted because contracted leases reference this asset.';
         } else {
           deleteBtn.addEventListener('click', async () => {
             const confirmed = await Modal.confirm({
@@ -175,7 +183,11 @@ export function init(root, { user }) {
 
     // Check if asset has active leases
     const leases = Store.list('leases');
-    const hasActiveLease = isEdit && leases.some(l => l.assetId === existing.id && l.status !== CONFIG.LEASE_STATUS.CLOSED);
+    const hasActiveLease = isEdit && leases.some(l => l.assetId === existing.id && (
+      l.status === CONFIG.LEASE_STATUS.ACTIVE ||
+      l.status === CONFIG.LEASE_STATUS.DUE_FOR_RETURN ||
+      l.status === CONFIG.LEASE_STATUS.OVERDUE
+    ));
     const hasAnyLease = isEdit && leases.some(l => l.assetId === existing.id);
 
     if (isEdit && hasActiveLease) {

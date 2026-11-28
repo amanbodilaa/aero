@@ -62,8 +62,13 @@ export const Validator = {
 
         // Phone format (7-15 digits, optional leading +)
         if (rule.phone) {
+          const raw = String(val).trim();
+          if (/^[-()\s]/.test(raw) || /--/.test(raw)) {
+            errors[field] = rule.message || 'Phone number must start with a numeric digit and cannot contain leading or consecutive hyphens.';
+            break;
+          }
           const phoneRegex = /^(\+?[0-9]{7,15})$/;
-          if (!phoneRegex.test(String(val).trim().replace(/[\s-]/g, ''))) {
+          if (!phoneRegex.test(raw.replace(/[\s-]/g, ''))) {
             errors[field] = rule.message || 'Please enter a valid phone number (7-15 digits).';
             break;
           }
